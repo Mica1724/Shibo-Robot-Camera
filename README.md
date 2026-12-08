@@ -8,7 +8,7 @@
 
 ## 编译与烧录
 
-用 VS Code 和 PlatformIO 打开仓库根目录。默认环境 `screen_test` 对应 ESP32-S3、16 MB Flash 与 OPI PSRAM。
+用 VS Code 和 PlatformIO 打开仓库根目录。默认环境 `screen_test` 对应 ESP32-S3、16 MB Flash 与 OPI PSRAM。Windows 上请将工程放在纯 ASCII 路径下，例如 `D:\projects\Shibo-Robot-Camera`，以便当前工具链生成链接映射文件。
 
 配网时，将 `include/wifi_credentials.example.h` 复制为 `include/wifi_credentials.h`，在副本中填写 Wi-Fi 名称和密码。这个副本已加入 Git 忽略规则。没有该文件时可直接编译，板子使用本地屏幕和串口功能。
 
