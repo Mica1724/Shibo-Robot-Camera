@@ -1,0 +1,40 @@
+
+// This is the command sequence that initialises the ST7789 driver
+
+// Configure ST7789 display
+
+{
+static const uint8_t PROGMEM
+ //updata for BOE1.83ips  W183BC011I-14Z By 乐康显示
+  st7789[] = {
+    21,
+    TFT_SLPOUT, TFT_INIT_DELAY, 255,
+    TFT_COLMOD, 1+TFT_INIT_DELAY, 0x55, 10,
+    TFT_MADCTL, 1, 0x00,
+    TFT_CASET, 4, 0x00, 0x00, 0x00, 0xEF,
+    TFT_PASET, 4, 0x00, 0x00, 0x01, 0x1B,
+
+    ST7789_PORCTRL,5,0x0C,0x0C,0x00,0x33,0x33,
+    ST7789_GCTRL,1,0x05,
+    ST7789_VCOMS,1,0x21,
+    ST7789_LCMCTRL,1,0X2C,
+    ST7789_VDVVRHEN,1,0x01,
+    ST7789_VRHS,1,0x15,
+    //ST7789_VDVSET,1,0x20,
+    ST7789_FRCTR2,1,0x0F,
+    
+    ST7789_PWCTRL1,1,0xA7,
+	  ST7789_PWCTRL1,2,0xA4,0xA1,
+    ST7789_D6H,1,0xA1,
+	  ST7789_PVGAMCTRL,14,0xF0,0x05,0x0E,0x08,0x0A,0x17,0x39,0x54,0x4E,0x37,0x12,0x12,0x31,0x37,
+    ST7789_NVGAMCTRL,14,0xF0,0x10,0x14,0x0D,0x0B,0x05,0x39,0x44,0x4D,0x38,0x14,0x14,0x2E,0x35,
+    ST7789_GATECTRL,3,0x23,0x00,0x00,
+	
+    TFT_INVON, TFT_INIT_DELAY, 10,
+    TFT_NORON, TFT_INIT_DELAY, 10,
+    TFT_DISPON, TFT_INIT_DELAY, 255
+    };
+
+    commandList(st7789);
+}
+// End of ST7789 display configuration

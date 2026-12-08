@@ -1,0 +1,5 @@
+/.pio/
+/.vscode/
+/.idea/
+/include/wifi_credentials.h
+*.log
